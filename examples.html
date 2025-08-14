@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaJS - Galeria de Efeitos Completa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 0;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% 300%;
+            animation: textGradient 8s ease infinite;
+        }
+
+        @keyframes textGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: #4ecdc4;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            padding: 30px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 20px;
+        }
+
+        .card h3 {
+            margin: 0 0 15px 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            margin: 0 0 10px 0;
+            opacity: 0.9;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .card .effect-type {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Temas de cores para diferentes efeitos */
+        .spotlight-theme { background: linear-gradient(135deg, #667db6, #0082c8); }
+        .shine-theme { background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+        .aura-theme { background: linear-gradient(135deg, #a8edea, #fed6e3); }
+        .wave-theme { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .fire-theme { background: linear-gradient(135deg, #ff512f, #dd2476); }
+        .ripple-theme { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .laser-theme { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .plasma-theme { background: linear-gradient(135deg, #fa709a, #fee140); }
+
+        /* Seção de customização */
+        .custom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Botões interativos */
+        .interactive-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #fff;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .btn-primary { background: linear-gradient(45deg, #667eea, #764ba2); }
+        .btn-success { background: linear-gradient(45deg, #56ab2f, #a8e6cf); }
+        .btn-danger { background: linear-gradient(45deg, #ff416c, #ff4b2b); }
+        .btn-warning { background: linear-gradient(45deg, #f093fb, #f5576c); }
+        .btn-info { background: linear-gradient(45deg, #4facfe, #00f2fe); }
+
+        /* Cards especiais */
+        .large-card {
+            grid-column: span 2;
+            min-height: 250px;
+            padding: 40px;
+        }
+
+        .pulse-demo {
+            background: linear-gradient(135deg, #667db6, #0082c8, #667db6);
+            background-size: 200% 200%;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .large-card {
+                grid-column: span 1;
+            }
+
+            .button-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 20px;
+                min-height: 150px;
+            }
+        }
+
+        /* Seção de navegação */
+        .nav-section {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>LuminaJS</h1>
+        <p>Explore todos os efeitos visuais disponíveis na biblioteca LuminaJS. Passe o mouse sobre os cards para ver os efeitos em ação!</p>
+    </section>
+
+    <!-- Efeitos Básicos -->
+    <section class="section">
+        <h2 class="section-title">Efeitos Básicos</h2>
+        <div class="grid">
+            <!-- Spotlight (Padrão) -->
+            <div class="card spotlight-theme" lumina="true">
+                <h3>✨ Spotlight</h3>
+                <p>Efeito de foco luminoso que segue o cursor</p>
+                <span class="effect-type">Spotlight</span>
+            </div>
+
+            <!-- Shine -->
+            <div class="card shine-theme" lumina="true" lumina-effect="shine">
+                <h3>💎 Shine</h3>
+                <p>Brilho suave com intensidade aumentada</p>
+                <span class="effect-type">Shine</span>
+            </div>
+
+            <!-- Aura -->
+            <div class="card aura-theme" lumina="true" lumina-effect="aura">
+                <h3>🌟 Aura</h3>
+                <p>Anel de luz com efeito de halo difuso</p>
+                <span class="effect-type">Aura</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Efeitos Animados -->
+    <section class="section">
+        <h2 class="section-title">Efeitos Animados</h2>
+        <div class="grid">
+            <!-- Wave -->
+            <div class="card wave-theme" lumina="true" lumina-effect="wave">
+                <h3>🌊 Wave</h3>
+                <p>Onda rotativa com gradiente cônico</p>
+                <span class="effect-type">Wave</span>
+            </div>
+
+            <!-- Fire -->
+            <div class="card fire-theme" lumina="true" lumina-effect="fire">
+                <h3>🔥 Fire</h3>
+                <p>Chama dançante com efeito de cintilação</p>
+                <span class="effect-type">Fire</span>
+            </div>
+
+            <!-- Ripple -->
+            <div class="card ripple-theme" lumina="true" lumina-effect="ripple">
+                <h3>💧 Ripple</h3>
+                <p>Ondulações concêntricas expansivas</p>
+                <span class="effect-type">Ripple</span>
+            </div>
+
+            <!-- Laser -->
+            <div class="card laser-theme" lumina="true" lumina-effect="laser">
+                <h3>⚡ Laser</h3>
+                <p>Feixe de luz horizontal deslizante</p>
+                <span class="effect-type">Laser</span>
+            </div>
+
+            <!-- Plasma -->
+            <div class="card plasma-theme" lumina="true" lumina-effect="plasma">
+                <h3>🔮 Plasma</h3>
+                <p>Energia plasmática rotativa multicolorida</p>
+                <span class="effect-type">Plasma</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customizações de Cor -->
+    <section class="section">
+        <h2 class="section-title">Cores Personalizadas</h2>
+        <div class="custom-grid">
+            <!-- Vermelho -->
+            <div class="card" lumina="true" lumina-effect="spotlight" lumina-color="rgba(255, 50, 50, 0.3)">
+                <h3>🔴 Vermelho</h3>
+                <p>Spotlight com cor vermelha personalizada</p>
+            </div>
+
+            <!-- Verde -->
+            <div class="card" lumina="true" lumina-effect="aura" lumina-color="rgba(50, 255, 50, 0.3)">
+                <h3>🟢 Verde</h3>
+                <p>Aura com cor verde personalizada</p>
+            </div>
+
+            <!-- Azul -->
+            <div class="card" lumina="true" lumina-effect="shine" lumina-color="rgba(50, 50, 255, 0.3)">
+                <h3>🔵 Azul</h3>
+                <p>Shine com cor azul personalizada</p>
+            </div>
+
+            <!-- Roxo -->
+            <div class="card" lumina="true" lumina-effect="wave" lumina-color="rgba(150, 50, 255, 0.3)">
+                <h3>🟣 Roxo</h3>
+                <p>Wave com cor roxa personalizada</p>
+            </div>
+
+            <!-- Dourado -->
+            <div class="card" lumina="true" lumina-effect="fire" lumina-color="rgba(255, 215, 0, 0.4)">
+                <h3>🟡 Dourado</h3>
+                <p>Fire com cor dourada personalizada</p>
+            </div>
+
+            <!-- Ciano -->
+            <div class="card" lumina="true" lumina-effect="ripple" lumina-color="rgba(0, 255, 255, 0.3)">
+                <h3>🔷 Ciano</h3>
+                <p>Ripple com cor ciano personalizada</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tamanhos Diferentes -->
+    <section class="section">
+        <h2 class="section-title">Tamanhos de Efeito</h2>
+        <div class="custom-grid">
+            <!-- Pequeno -->
+            <div class="card" lumina="true" lumina-effect="spotlight" lumina-size="150px">
+                <h3>🔸 Pequeno</h3>
+                <p>Efeito com tamanho reduzido (150px)</p>
+            </div>
+
+            <!-- Médio -->
+            <div class="card" lumina="true" lumina-effect="aura" lumina-size="300px">
+                <h3>🔹 Médio</h3>
+                <p>Efeito com tamanho padrão (300px)</p>
+            </div>
+
+            <!-- Grande -->
+            <div class="card" lumina="true" lumina-effect="shine" lumina-size="500px">
+                <h3>🔶 Grande</h3>
+                <p>Efeito com tamanho ampliado (500px)</p>
+            </div>
+
+            <!-- Extra Grande -->
+            <div class="card large-card" lumina="true" lumina-effect="plasma" lumina-size="700px">
+                <h3>🔳 Extra Grande</h3>
+                <p>Efeito com tamanho máximo (700px) em card expandido</p>
+                <span class="effect-type">Plasma XL</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Efeitos com Pulso -->
+    <section class="section">
+        <h2 class="section-title">Efeitos com Pulso</h2>
+        <div class="custom-grid">
+            <!-- Pulso Lento -->
+            <div class="card pulse-demo" lumina="true" lumina-effect="spotlight" lumina-pulse="0.5">
+                <h3>🫀 Pulso Lento</h3>
+                <p>0.5 pulsos por segundo</p>
+                <span class="effect-type">Spotlight + Pulse</span>
+            </div>
+
+            <!-- Pulso Normal -->
+            <div class="card pulse-demo" lumina="true" lumina-effect="aura" lumina-pulse="1">
+                <h3>💓 Pulso Normal</h3>
+                <p>1 pulso por segundo</p>
+                <span class="effect-type">Aura + Pulse</span>
+            </div>
+
+            <!-- Pulso Rápido -->
+            <div class="card pulse-demo" lumina="true" lumina-effect="fire" lumina-pulse="2">
+                <h3>⚡ Pulso Rápido</h3>
+                <p>2 pulsos por segundo</p>
+                <span class="effect-type">Fire + Pulse</span>
+            </div>
+
+            <!-- Pulso Muito Rápido -->
+            <div class="card pulse-demo" lumina="true" lumina-effect="wave" lumina-pulse="3">
+                <h3>⚡⚡ Pulso Intenso</h3>
+                <p>3 pulsos por segundo</p>
+                <span class="effect-type">Wave + Pulse</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intensidade de Blur -->
+    <section class="section">
+        <h2 class="section-title">Intensidade de Blur</h2>
+        <div class="custom-grid">
+            <!-- Sem Blur -->
+            <div class="card" lumina="true" lumina-effect="spotlight" lumina-blur="0px">
+                <h3>🔍 Sem Blur</h3>
+                <p>Efeito nítido sem desfoque (0px)</p>
+            </div>
+
+            <!-- Blur Leve -->
+            <div class="card" lumina="true" lumina-effect="aura" lumina-blur="5px">
+                <h3>🌫️ Blur Leve</h3>
+                <p>Desfoque suave (5px)</p>
+            </div>
+
+            <!-- Blur Intenso -->
+            <div class="card" lumina="true" lumina-effect="plasma" lumina-blur="20px">
+                <h3>☁️ Blur Intenso</h3>
+                <p>Desfoque acentuado (20px)</p>
+            </div>
+
+            <!-- Blur Extremo -->
+            <div class="card" lumina="true" lumina-effect="fire" lumina-blur="40px">
+                <h3>🌪️ Blur Extremo</h3>
+                <p>Desfoque máximo (40px)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botões Interativos -->
+    <section class="section interactive-section">
+        <h2 class="section-title">Botões Interativos</h2>
+        <p>Experimente os efeitos em botões funcionais:</p>
+        <div class="button-grid">
+            <button class="btn btn-primary" lumina="true" lumina-effect="spotlight">
+                Spotlight Button
+            </button>
+            <button class="btn btn-success" lumina="true" lumina-effect="shine">
+                Shine Button
+            </button>
+            <button class="btn btn-danger" lumina="true" lumina-effect="fire">
+                Fire Button
+            </button>
+            <button class="btn btn-warning" lumina="true" lumina-effect="wave">
+                Wave Button
+            </button>
+            <button class="btn btn-info" lumina="true" lumina-effect="ripple">
+                Ripple Button
+            </button>
+        </div>
+    </section>
+
+    <!-- Combinações Avançadas -->
+    <section class="section">
+        <h2 class="section-title">Combinações Avançadas</h2>
+        <div class="grid">
+            <!-- Combo 1 -->
+            <div class="card large-card" lumina="true" lumina-effect="plasma" lumina-color="rgba(255, 100, 255, 0.4)" lumina-size="600px" lumina-pulse="1.5" lumina-blur="15px">
+                <h3>🌈 Plasma Mágico</h3>
+                <p>Plasma roxo com pulso médio, blur moderado e tamanho expandido</p>
+                <span class="effect-type">Combo Avançado</span>
+            </div>
+
+            <!-- Combo 2 -->
+            <div class="card" lumina="true" lumina-effect="fire" lumina-color="rgba(0, 255, 150, 0.3)" lumina-size="400px" lumina-pulse="2.5">
+                <h3>🔥 Fogo Verde</h3>
+                <p>Fogo com cor verde, pulso rápido e tamanho ampliado</p>
+                <span class="effect-type">Fire Verde</span>
+            </div>
+
+            <!-- Combo 3 -->
+            <div class="card" lumina="true" lumina-effect="wave" lumina-color="rgba(255, 215, 0, 0.5)" lumina-size="350px" lumina-blur="8px" lumina-radius="25px">
+                <h3>🌊 Onda Dourada</h3>
+                <p>Wave dourado com blur leve e bordas arredondadas</p>
+                <span class="effect-type">Wave Gold</span>
+            </div>
+
+            <!-- Combo 4 -->
+            <div class="card" lumina="true" lumina-effect="aura" lumina-color="rgba(100, 200, 255, 0.4)" lumina-size="450px" lumina-pulse="0.8" lumina-blur="25px">
+                <h3>✨ Aura Celestial</h3>
+                <p>Aura azul celeste com pulso suave e blur intenso</p>
+                <span class="effect-type">Aura Celestial</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 LuminaJS - Biblioteca de efeitos visuais para interfaces modernas</p>
+    </footer>
+
+    <!-- Script do LuminaJS -->
+    <script src="lumina.min.js"></script>
+    
+    <!-- Script adicional para interações -->
+    <script>
+        // Adiciona funcionalidade aos botões
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Efeito visual de clique
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+                
+                // Feedback visual
+                console.log(`Botão ${this.textContent.trim()} clicado!`);
+            });
+        });
+
+        // Scroll suave para navegação
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Log de demonstração
+        console.log('🌟 LuminaJS Examples carregado com sucesso!');
+        console.log('📊 Total de elementos com efeito:', document.querySelectorAll('[lumina="true"]').length);
+    </script>
+</body>
+</html>
